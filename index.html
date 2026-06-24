@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-4eB0x5am_CDfIRNfFzOOYx3r'; script-src 'nonce-4eB0x5am_CDfIRNfFzOOYx3r'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'">
+<title>Change Management</title>
+<style nonce="4eB0x5am_CDfIRNfFzOOYx3r">
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f7fa;--surface:#ffffff;--surface2:#f8fafc;--ink:#172033;--muted:#637083;--line:#e1e7ee;
+  --blue:#06496f;--blue2:#0f6c99;--green:#6fb800;--teal:#0d9aa6;--pink:#c02b7a;--orange:#dc7a54;--yellow:#e5b92e;--red:#c93d3d;
+  --shadow:0 1px 2px rgba(20,32,51,.05),0 12px 32px -20px rgba(20,32,51,.28);
+  --radius:18px;--rsm:12px;--f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fd:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0d121a;--surface:#171d28;--surface2:#111722;--ink:#eef3f8;--muted:#9aa8b7;--line:#293343;--shadow:0 1px 2px rgba(0,0,0,.35),0 18px 38px -20px rgba(0,0,0,.7)}}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 70px}.top{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font-weight:850;letter-spacing:.5px;box-shadow:var(--shadow)}.brand h1{margin:0;font-size:18px;font-weight:800;color:var(--blue)}@media (prefers-color-scheme:dark){.brand h1{color:#c6ecff}}
+.back{display:none;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:var(--shadow);font-size:14px}.back:hover,.tile:hover,.step:hover,.mini:hover{transform:translateY(-2px)}.back:focus-visible,.tile:focus-visible,.step:focus-visible,.mini:focus-visible{outline:3px solid rgba(15,108,153,.35);outline-offset:2px}body[data-view="home"] .top{display:none}body:not([data-view="home"]) .back{display:inline-flex}
+.hero{display:block;margin:8px 0 20px}.hero-card{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;text-align:center}.hero-card::after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,rgba(15,108,153,.12),rgba(111,184,0,.13));pointer-events:none}.hero h2{margin:0;font-size:clamp(38px,7vw,66px);line-height:1;font-family:var(--fd);letter-spacing:-1.2px;color:var(--blue);position:relative}.hero p{margin:0;max-width:67ch;color:var(--muted);font-size:16px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{appearance:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;min-height:180px;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease;position:relative;overflow:hidden}.tile::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:var(--tint);margin-bottom:16px}.tile h3{margin:0 0 7px;font-size:18px;color:var(--ink)}.tile p{margin:0;color:var(--muted);font-size:14px}.tile .go{position:absolute;right:16px;bottom:14px;opacity:.44;transition:transform .18s ease,opacity .18s ease}.tile:hover .go{transform:translateX(3px);opacity:1}.lewin{--c:#2385dc;--tint:rgba(35,133,220,.12)}.dvf{--c:#c02b7a;--tint:rgba(192,43,122,.12)}.adkar{--c:#6fb800;--tint:rgba(111,184,0,.14)}.curve{--c:#dc7a54;--tint:rgba(220,122,84,.14)}
+
+.view{display:none;animation:fade .26s ease both}.home{display:none}body[data-view="home"] .home{display:block}body[data-view="lewin"] #v-lewin,body[data-view="dvf"] #v-dvf,body[data-view="adkar"] #v-adkar,body[data-view="curve"] #v-curve{display:block}.head{margin:2px 0 20px}.head h2{margin:0 0 8px;font-family:var(--fd);font-size:clamp(30px,5vw,46px);line-height:1.05;color:var(--blue)}@media (prefers-color-scheme:dark){.head h2{color:#c6ecff}}.stage{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:24px;align-items:start}.visual-card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.visual-card{padding:18px}.visual-card svg{width:100%;height:auto;display:block;overflow:visible}.panel{padding:18px}.step-list{display:grid;gap:10px}.step{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:13px 14px;display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.03);transition:transform .18s ease,border-color .18s ease,opacity .18s ease}.step .num{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--c);font-weight:900;flex:0 0 auto}.step h3{margin:0;font-size:16px}.step p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}.step.done{opacity:.76}.step.active{border-color:var(--c);box-shadow:0 0 0 3px var(--tint)}.step[disabled]{cursor:not-allowed;opacity:.36;filter:grayscale(1);transform:none}.reset-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mini{appearance:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 13px;font-size:13px;cursor:pointer;transition:transform .18s ease}
+/* Lewin - safer animated SVG visual */
+.transition-element{transition:all .6s ease-in-out}
+.lewin-svg .lewin-ice{opacity:1;transform-origin:center;transform-box:fill-box;transition:opacity .65s ease,transform .65s ease}
+.lewin-svg .lewin-heat{opacity:0;transform-origin:center;transform-box:fill-box;transition:opacity .45s ease}
+.lewin-svg .lewin-drips{opacity:0;transition:opacity .45s ease}
+.lewin-svg .lewin-drips .drop{transform-origin:center top;transform-box:fill-box;transition:transform .65s ease,opacity .65s ease}
+.lewin-svg .lewin-water{opacity:0;transform:scale(.28);transform-origin:center;transform-box:fill-box;transition:opacity .65s ease,transform .65s ease}
+.lewin-svg .lewin-new{opacity:0;transform:scale(.55) rotate(-8deg);transform-origin:center;transform-box:fill-box;transition:all .6s ease-in-out}
+.lewin-svg[data-state="unfreeze"] .lewin-heat{opacity:1}
+.lewin-svg[data-state="unfreeze"] .lewin-ice{transform:scale(.9) translateY(4px)}
+.lewin-svg[data-state="unfreeze"] .lewin-drips{opacity:1}
+.lewin-svg[data-state="unfreeze"] .lewin-drips .drop-1{transform:translateY(6px)}
+.lewin-svg[data-state="unfreeze"] .lewin-drips .drop-2{transform:translateY(10px)}
+.lewin-svg[data-state="unfreeze"] .lewin-drips .drop-3{transform:translateY(8px)}
+.lewin-svg[data-state="unfreeze"] .lewin-water{opacity:1;transform:scale(.42)}
+.lewin-svg[data-state="change"] .lewin-ice{opacity:0;transform:scale(.22) translateY(44px)}
+.lewin-svg[data-state="change"] .lewin-heat,.lewin-svg[data-state="change"] .lewin-drips{opacity:0}
+.lewin-svg[data-state="change"] .lewin-water{opacity:1;transform:scale(1)}
+.lewin-svg[data-state="refreeze"] .lewin-ice,.lewin-svg[data-state="refreeze"] .lewin-heat,.lewin-svg[data-state="refreeze"] .lewin-drips{opacity:0}
+.lewin-svg[data-state="refreeze"] .lewin-water{opacity:0;transform:scale(.08)}
+.lewin-svg[data-state="refreeze"] .lewin-new{opacity:1;transform:scale(1) rotate(0deg)}
+/* DVF Balance Scale */
+.dvf-svg .balance-beam, .dvf-svg .left-pan-group, .dvf-svg .right-pan-group { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.dvf-svg .balance-beam{transform-origin:215px 145px}.dvf-svg .left-pan-group{transform-origin:85px 145px}.dvf-svg .right-pan-group{transform-origin:345px 145px}
+.dvf-svg.score-0 .balance-beam { transform: rotate(14deg); }
+.dvf-svg.score-0 .left-pan-group { transform: rotate(-14deg); }
+.dvf-svg.score-0 .right-pan-group { transform: rotate(-14deg); }
+.dvf-svg.score-1 .balance-beam { transform: rotate(7deg); }
+.dvf-svg.score-1 .left-pan-group { transform: rotate(-7deg); }
+.dvf-svg.score-1 .right-pan-group { transform: rotate(-7deg); }
+.dvf-svg.score-2 .balance-beam { transform: rotate(1deg); }
+.dvf-svg.score-2 .left-pan-group { transform: rotate(-1deg); }
+.dvf-svg.score-2 .right-pan-group { transform: rotate(-1deg); }
+.dvf-svg.score-3 .balance-beam { transform: rotate(-14deg); }
+.dvf-svg.score-3 .left-pan-group { transform: rotate(14deg); }
+.dvf-svg.score-3 .right-pan-group { transform: rotate(14deg); }
+.dvf-svg .inner-brick { opacity: 0; transform: translateY(-70px); transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.25); }
+.dvf-svg.d-on .d-brick-inner, .dvf-svg.v-on .v-brick-inner, .dvf-svg.f-on .f-brick-inner { opacity: 1; transform: translateY(0); }
+
+/* ADKAR - Gemini original visual, v2-safe scope */
+.adkar-svg .adkar-step{opacity:.3;transition:opacity .3s ease,filter .3s ease}
+.adkar-svg .adkar-step.active{opacity:1;filter:drop-shadow(0 3px 5px rgba(20,32,51,.18))}
+.adkar-svg .adkar-person{transition:transform .5s ease}
+/* Curve */
+.curve-svg .emotion-dot{opacity:.66;transition:opacity .25s ease,transform .25s ease}.curve-svg .stage-label{font-size:12.5px;font-weight:800;fill:currentColor;opacity:.82}.curve-svg .axis-label{font-size:13px;font-weight:800;fill:currentColor}.curve-svg[data-state="denial"] .denial,.curve-svg[data-state="anger"] .anger,.curve-svg[data-state="bargaining"] .bargaining,.curve-svg[data-state="depression"] .depression,.curve-svg[data-state="acceptance"] .acceptance{opacity:1;transform:scale(1.12)}.traveler{transition:transform .48s cubic-bezier(.2,.8,.2,1)}.curve-svg[data-state="denial"] .traveler{transform:translate(84px,78px)}.curve-svg[data-state="anger"] .traveler{transform:translate(145px,96px)}.curve-svg[data-state="bargaining"] .traveler{transform:translate(206px,142px)}.curve-svg[data-state="depression"] .traveler{transform:translate(268px,172px)}.curve-svg[data-state="acceptance"] .traveler{transform:translate(342px,62px)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes slowturn{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,0)}}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:920px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}.visual-card{max-width:520px;width:100%;margin:0 auto}}
+@media (max-width:560px){.wrap{padding:18px 13px 55px}.hero-card{padding:22px 18px}.grid{grid-template-columns:1fr}.tile{min-height:142px}.head h2{font-size:32px}.panel{padding:14px}.step{padding:12px}.step .num{width:30px;height:30px}}
+</style>
+</head>
+<body data-view="home">
+<div class="wrap">
+<header class="top">
+  <button class="back" type="button" data-back aria-label="Back to main page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back</button>
+</header>
+
+<main>
+<section class="home" id="home" aria-labelledby="home-title">
+  <div class="hero">
+    <div class="hero-card">
+      <h2 id="home-title">Change Management</h2>
+    </div>
+  </div>
+  <div class="grid" role="list" aria-label="Change management models">
+    <button class="tile lewin" role="listitem" type="button" data-go="lewin"><span class="ic" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5-3 5 3-5 3z"/><path d="M4 7v7l5 3 5-3V7"/><path d="M15 12h5"/><path d="M18 9l3 3-3 3"/></svg></span><h3>Kurt Lewin Model</h3><p>Move people from old way → transition → new way.</p><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+    <button class="tile dvf" role="listitem" type="button" data-go="dvf"><span class="ic" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l3-4 4 2 5-7"/><path d="M16 6h3v3"/></svg></span><h3>Beckhard-Harris Model (DVF)</h3><p>Make readiness for change stronger than resistance.</p><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+    <button class="tile adkar" role="listitem" type="button" data-go="adkar"><span class="ic" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3"/><path d="M18 21V3"/><path d="M6 7h12M6 12h12M6 17h12"/></svg></span><h3>ADKAR Model</h3><p>Support individual adoption step by step.</p><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+    <button class="tile curve" role="listitem" type="button" data-go="curve"><span class="ic" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5"/><path d="M4 20h16"/><path d="M5 12c3-5 5 5 8 1s3-8 7-2"/><circle cx="7" cy="11" r="1.3" fill="currentColor"/><circle cx="13" cy="13" r="1.3" fill="currentColor"/><circle cx="20" cy="11" r="1.3" fill="currentColor"/></svg></span><h3>Kübler-Ross Model</h3><p>Understand the emotional journey of change.</p><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="view" id="v-lewin" aria-labelledby="lewin-title">
+  <div class="head"><h2 id="lewin-title">Kurt Lewin: Unfreeze → Change → Refreeze</h2></div>
+  <div class="stage">
+    <div class="visual-card">
+      <svg class="lewin-svg" data-state="base" id="svg-lewin" viewBox="0 0 200 200" role="img" aria-label="Lewin change model animation">
+        <g class="lewin-heat transition-element" aria-hidden="true">
+          <path d="M54,66 C43,51 61,44 50,29" stroke="#e53e3e" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M101,48 C88,32 110,25 96,12" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M148,66 C138,51 156,44 145,29" stroke="#e53e3e" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="lewin-ice transition-element">
+          <rect x="58" y="58" width="84" height="84" rx="13" fill="#bee3f8" stroke="#3182ce" stroke-width="5"/>
+          <path d="M70,75 L96,62 M130,83 L112,62 M68,125 L93,141 M132,125 L111,141" stroke="#e6f7ff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+          <path d="M76,98 C91,87 108,111 124,96" stroke="#91cdf2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+        </g>
+        <g class="lewin-drips transition-element" aria-hidden="true">
+          <path d="M81,140 C81,146 81,150 81,154" stroke="#81bff0" stroke-width="2.2" stroke-linecap="round" opacity=".8" fill="none"/>
+          <path d="M100,140 C100,147 100,152 100,157" stroke="#81bff0" stroke-width="2.2" stroke-linecap="round" opacity=".8" fill="none"/>
+          <path d="M119,140 C119,146 119,150 119,154" stroke="#81bff0" stroke-width="2.2" stroke-linecap="round" opacity=".8" fill="none"/>
+          <path class="drop drop-1" d="M82,145 C78,153 78,159 82,163 C87,159 86,153 82,145Z" fill="#3182ce"/>
+          <path class="drop drop-2" d="M100,146 C95,156 95,163 100,167 C106,163 105,156 100,146Z" fill="#63b3ed"/>
+          <path class="drop drop-3" d="M118,145 C114,153 114,159 118,163 C123,159 122,153 118,145Z" fill="#3182ce"/>
+        </g>
+        <ellipse class="lewin-water transition-element" cx="100" cy="170" rx="33" ry="12" fill="#63b3ed" />
+        <circle class="lewin-water transition-element" cx="80" cy="90" r="4" fill="#3182ce" />
+        <circle class="lewin-water transition-element" cx="120" cy="110" r="5" fill="#3182ce" />
+        <circle class="lewin-water transition-element" cx="100" cy="70" r="3" fill="#3182ce" />
+        <g class="lewin-new transition-element">
+          <polygon points="100,38 157,151 43,151" fill="#bfe8ff" stroke="#2b7dcc" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M100,38 L100,151 M72,126 L132,126" stroke="#e6f7ff" stroke-width="2.4" stroke-linecap="round" opacity=".72"/>
+          <path d="M76,108 L94,126 L127,86" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div class="panel lewin" data-model="lewin">
+      <div class="step-list">
+        <button class="step" type="button" data-step="unfreeze"><span class="num">1</span><span><h3>Unfreeze</h3><p>Prepare people. Explain why the old way is no longer enough.</p></span></button>
+        <button class="step" type="button" data-step="change" disabled><span class="num">2</span><span><h3>Change</h3><p>Introduce new tools, behaviors, roles, or processes. Support learning.</p></span></button>
+        <button class="step" type="button" data-step="refreeze" disabled><span class="num">3</span><span><h3>Refreeze</h3><p>Embed the new way through reinforcement, routines, and recognition.</p></span></button>
+      </div>
+      <div class="reset-row"><button class="mini" type="button" data-reset="lewin">Reset</button><button class="mini" type="button" data-next="dvf">Next: DVF</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-dvf" aria-labelledby="dvf-title">
+  <div class="head"><h2 id="dvf-title">Beckhard-Harris (DVF)</h2></div>
+  <div class="stage">
+    <div class="visual-card">
+      <svg class="dvf-svg score-0" id="svg-dvf" viewBox="0 0 430 300" role="img" aria-label="DVF balance scale animation">
+        <text x="215" y="32" text-anchor="middle" font-size="18" font-weight="900" fill="currentColor">D × V × F &gt; R</text>
+        
+        <polygon points="215,145 198,245 232,245" fill="currentColor" opacity=".15"/>
+        <line x1="170" y1="245" x2="260" y2="245" stroke="currentColor" stroke-width="3" opacity=".4"/>
+        <circle cx="215" cy="145" r="6" fill="currentColor"/>
+
+        <g class="balance-beam">
+          <line x1="85" y1="145" x2="345" y2="145" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          
+          <g class="left-pan-group">
+            <line x1="85" y1="145" x2="50" y2="210" stroke="currentColor" stroke-width="1.8" opacity=".6"/>
+            <line x1="85" y1="145" x2="120" y2="210" stroke="currentColor" stroke-width="1.8" opacity=".6"/>
+            <path d="M42,210 L128,210 L118,218 L52,218 Z" fill="currentColor" opacity=".25"/>
+            
+            <g transform="translate(48, 175)">
+              <g class="inner-brick d-brick-inner">
+                <rect width="24" height="32" rx="5" fill="#2385dc"/>
+                <text x="12" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">D</text>
+              </g>
+            </g>
+            <g transform="translate(73, 175)">
+              <g class="inner-brick v-brick-inner">
+                <rect width="24" height="32" rx="5" fill="var(--teal)"/>
+                <text x="12" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">V</text>
+              </g>
+            </g>
+            <g transform="translate(98, 175)">
+              <g class="inner-brick f-brick-inner">
+                <rect width="24" height="32" rx="5" fill="var(--orange)"/>
+                <text x="12" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">F</text>
+              </g>
+            </g>
+          </g>
+
+          <g class="right-pan-group">
+            <line x1="345" y1="145" x2="310" y2="210" stroke="currentColor" stroke-width="1.8" opacity=".6"/>
+            <line x1="345" y1="145" x2="380" y2="210" stroke="currentColor" stroke-width="1.8" opacity=".6"/>
+            <path d="M302,210 L388,210 L378,218 L312,218 Z" fill="currentColor" opacity=".25"/>
+            
+            <g transform="translate(316, 168)">
+              <rect width="58" height="39" rx="6" fill="var(--red)"/>
+              <text x="29" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">R</text>
+            </g>
+          </g>
+        </g>
+        <text x="345" y="280" text-anchor="middle" font-size="12" fill="currentColor" opacity=".5">Resistance</text>
+        <text x="85" y="280" text-anchor="middle" font-size="12" fill="currentColor" opacity=".5">Readiness for change</text>
+      </svg>
+    </div>
+    <div class="panel dvf" data-model="dvf">
+      <div class="step-list">
+        <button class="step" type="button" data-step="d"><span class="num">D</span><span><h3>Dissatisfaction</h3><p>Show why the current situation is no longer good enough.</p></span></button>
+        <button class="step" type="button" data-step="v"><span class="num">V</span><span><h3>Vision</h3><p>Explain what better looks like and why it matters to people.</p></span></button>
+        <button class="step" type="button" data-step="f"><span class="num">F</span><span><h3>First Steps</h3><p>Give clear first actions, support, roles, and confidence.</p></span></button>
+      </div>
+      <div class="reset-row"><button class="mini" type="button" data-reset="dvf">Reset</button><button class="mini" type="button" data-next="adkar">Next: ADKAR</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-adkar" aria-labelledby="adkar-title">
+  <div class="head"><h2 id="adkar-title">ADKAR: Individual Adoption Pyramid</h2></div>
+  <div class="stage">
+    <div class="visual-card">
+      <svg class="adkar-svg" data-state="base" id="svg-adkar" viewBox="0 0 200 250" role="img" aria-label="ADKAR adoption pyramid animation">
+        <rect id="adk-r" class="adkar-step transition-element" x="120" y="40" width="60" height="20" fill="#38a169" />
+        <rect id="adk-a2" class="adkar-step transition-element" x="90" y="80" width="90" height="20" fill="#3182ce" />
+        <rect id="adk-k" class="adkar-step transition-element" x="60" y="120" width="120" height="20" fill="#805ad5" />
+        <rect id="adk-d" class="adkar-step transition-element" x="30" y="160" width="150" height="20" fill="#dd6b20" />
+        <rect id="adk-a1" class="adkar-step transition-element" x="0" y="200" width="180" height="20" fill="#e53e3e" />
+        <text x="175" y="55" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="end">R</text>
+        <text x="175" y="95" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="end">A</text>
+        <text x="175" y="135" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="end">K</text>
+        <text x="175" y="175" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="end">D</text>
+        <text x="175" y="215" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="end">A</text>
+        <g id="adkar-person" class="adkar-person" transform="translate(15, 230)">
+          <circle cx="0" cy="-30" r="6" fill="currentColor" />
+          <line x1="0" y1="-24" x2="0" y2="-10" stroke="currentColor" stroke-width="3" />
+          <line x1="-8" y1="-20" x2="8" y2="-20" stroke="currentColor" stroke-width="3" />
+          <line x1="0" y1="-10" x2="-6" y2="0" stroke="currentColor" stroke-width="3" />
+          <line x1="0" y1="-10" x2="6" y2="0" stroke="currentColor" stroke-width="3" />
+        </g>
+      </svg>
+    </div>
+    <div class="panel adkar" data-model="adkar">
+      <div class="step-list">
+        <button class="step" type="button" data-step="awareness"><span class="num">A</span><span><h3>Awareness</h3><p>“I understand why change is needed.” Communicate basics, facts, and reasons.</p></span></button>
+        <button class="step" type="button" data-step="desire" disabled><span class="num">D</span><span><h3>Desire</h3><p>“I am willing to participate.” Listen, define WIIFM, create urgency, and involve influencers.</p></span></button>
+        <button class="step" type="button" data-step="knowledge" disabled><span class="num">K</span><span><h3>Knowledge</h3><p>“I know how to change.” Provide theoretical and practical knowledge.</p></span></button>
+        <button class="step" type="button" data-step="ability" disabled><span class="num">A</span><span><h3>Ability</h3><p>“I can apply the new way.” Use coaching, resources, sandbox practice, and small wins.</p></span></button>
+        <button class="step" type="button" data-step="reinforcement" disabled><span class="num">R</span><span><h3>Reinforcement</h3><p>“I keep doing it.” Use feedback, incentives, KPIs, and continuous improvement.</p></span></button>
+      </div>
+      <div class="reset-row"><button class="mini" type="button" data-reset="adkar">Reset</button><button class="mini" type="button" data-next="curve">Next: Kübler-Ross</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-curve" aria-labelledby="curve-title">
+  <div class="head"><h2 id="curve-title">Kübler-Ross Change Curve</h2></div>
+  <div class="stage">
+    <div class="visual-card">
+      <svg class="curve-svg" data-state="base" id="svg-curve" viewBox="0 0 430 300" role="img" aria-label="Kübler-Ross change curve animation">
+        <path d="M45 240V50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".78"/>
+        <path d="M45 240h345" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".78"/>
+        <path d="M45 50 l-6 10 M45 50 l6 10 M390 240 l-10 -6 M390 240 l-10 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".78"/>
+        <rect x="14" y="126" width="34" height="24" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
+        <text class="axis-label" x="31" y="143" transform="rotate(-90 31 143)" text-anchor="middle">Mood</text>
+        <rect x="190" y="253" width="56" height="24" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
+        <text class="axis-label" x="218" y="270" text-anchor="middle">Time</text>
+        <path d="M70 118 C104 106 128 97 155 124 C184 151 195 175 223 190 C250 205 274 214 294 184 C324 139 330 95 375 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+        <g class="emotion-dot denial"><circle cx="98" cy="108" r="18" fill="#57c7e8"/><text x="98" y="114" text-anchor="middle" font-size="18">😐</text><text class="stage-label" x="98" y="141" text-anchor="middle">1. Denial</text></g>
+        <g class="emotion-dot anger"><circle cx="158" cy="126" r="18" fill="#ef5c73"/><text x="158" y="132" text-anchor="middle" font-size="18">😠</text><text class="stage-label" x="158" y="159" text-anchor="middle">2. Anger</text></g>
+        <g class="emotion-dot bargaining"><circle cx="221" cy="179" r="18" fill="#57c7e8"/><text x="221" y="185" text-anchor="middle" font-size="18">😟</text><text class="stage-label" x="221" y="212" text-anchor="middle">3. Bargaining</text></g>
+        <g class="emotion-dot depression"><circle cx="278" cy="207" r="18" fill="#ef5c73"/><text x="278" y="213" text-anchor="middle" font-size="18">☹️</text><text class="stage-label" x="278" y="237" text-anchor="middle">4. Depression</text></g>
+        <g class="emotion-dot acceptance"><circle cx="348" cy="92" r="18" fill="#57c7e8"/><text x="348" y="98" text-anchor="middle" font-size="18">🙂</text><text class="stage-label" x="348" y="125" text-anchor="middle">5. Acceptance</text></g>
+        <g class="traveler" transform="translate(40,230)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-17" r="9"/><path d="M0-8v25M0 2l14 8M0 2l-13 8M0 17l-10 16M0 17l11 16"/></g>
+      </svg>
+    </div>
+    <div class="panel curve" data-model="curve">
+      <div class="step-list">
+        <button class="step" type="button" data-step="denial"><span class="num">1</span><span><h3>Denial</h3><p>Individuals do not believe in change and may feel confused. Respond with clear, repeated communication.</p></span></button>
+        <button class="step" type="button" data-step="anger" disabled><span class="num">2</span><span><h3>Anger</h3><p>They feel angry and frustrated and may direct it to others. Listen without arguing and acknowledge concerns.</p></span></button>
+        <button class="step" type="button" data-step="bargaining" disabled><span class="num">3</span><span><h3>Bargaining</h3><p>They may try to negotiate with change or find a compromise. Clarify what is flexible and what is not.</p></span></button>
+        <button class="step" type="button" data-step="depression" disabled><span class="num">4</span><span><h3>Depression</h3><p>They may feel sad, tired, or even a loss of hope. Provide support, tools, reassurance, and time.</p></span></button>
+        <button class="step" type="button" data-step="acceptance" disabled><span class="num">5</span><span><h3>Acceptance</h3><p>Individuals accept change. They may not be happy with it, but they accept it. Reinforce progress and small wins.</p></span></button>
+      </div>
+      <div class="reset-row"><button class="mini" type="button" data-reset="curve">Reset</button><button class="mini" type="button" data-go="home">Return to Main Page</button></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script nonce="4eB0x5am_CDfIRNfFzOOYx3r">
+(function(){
+  'use strict';
+  var views=['home','lewin','dvf','adkar','curve'];
+  var sequences={
+    lewin:['unfreeze','change','refreeze'],
+    adkar:['awareness','desire','knowledge','ability','reinforcement'],
+    curve:['denial','anger','bargaining','depression','acceptance']
+  };
+  var dvfActive={d:false,v:false,f:false};
+  function updateAdkarVisual(stepNumber){
+    var person=document.getElementById('adkar-person');
+    var blocks=['a1','d','k','a2','r'];
+    var positions=[{x:15,y:230},{x:45,y:190},{x:75,y:150},{x:105,y:110},{x:135,y:70},{x:150,y:30}];
+    var safeStep=Math.max(0,Math.min(5,stepNumber||0));
+    blocks.forEach(function(id,index){
+      var block=document.getElementById('adk-'+id);
+      if(block){block.classList.toggle('active',index<safeStep)}
+    });
+    if(person){
+      var pos=positions[safeStep];
+      person.setAttribute('transform','translate('+pos.x+', '+pos.y+')');
+    }
+  }
+  function validView(v){return views.indexOf(v)>-1?v:'home'}
+  function go(v){
+    v=validView(v);
+    document.body.setAttribute('data-view',v);
+    if(location.hash.replace('#','')!==v){history.replaceState(null,'','#'+v)}
+    var h=null;
+    if(v==='home'){h=document.getElementById('home-title')}
+    else{var section=document.getElementById('v-'+v); h=section?section.querySelector('h2'):null}
+    if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function setSequential(model,step){
+    var seq=sequences[model];
+    if(!seq){return}
+    var idx=seq.indexOf(step);
+    if(idx<0){return}
+    var svg=document.getElementById('svg-'+model);
+    if(svg){svg.setAttribute('data-state',step)}
+    var buttons=document.querySelectorAll('[data-model="'+model+'"] .step');
+    buttons.forEach(function(btn){
+      var bidx=seq.indexOf(btn.getAttribute('data-step'));
+      btn.classList.toggle('active',bidx===idx);
+      btn.classList.toggle('done',bidx<idx);
+      if(bidx<=idx+1){btn.removeAttribute('disabled')}else{btn.setAttribute('disabled','disabled')}
+    });
+    if(model==='adkar'){updateAdkarVisual(idx+1)}
+  }
+  function resetSequential(model){
+    var svg=document.getElementById('svg-'+model);
+    if(svg){svg.setAttribute('data-state','base')}
+    var buttons=document.querySelectorAll('[data-model="'+model+'"] .step');
+    buttons.forEach(function(btn,index){
+      btn.classList.remove('active','done');
+      if(index===0){btn.removeAttribute('disabled')}else{btn.setAttribute('disabled','disabled')}
+    });
+    if(model==='adkar'){updateAdkarVisual(0)}
+  }
+  function updateDvf(){
+    var svg=document.getElementById('svg-dvf');
+    if(!svg){return}
+    var score=(dvfActive.d?1:0)+(dvfActive.v?1:0)+(dvfActive.f?1:0);
+    svg.classList.remove('d-on','v-on','f-on','score-0','score-1','score-2','score-3');
+    if(dvfActive.d){svg.classList.add('d-on')}
+    if(dvfActive.v){svg.classList.add('v-on')}
+    if(dvfActive.f){svg.classList.add('f-on')}
+    svg.classList.add('score-'+score);
+    document.querySelectorAll('[data-model="dvf"] .step').forEach(function(btn){
+      var key=btn.getAttribute('data-step');
+      btn.classList.toggle('active',!!dvfActive[key]);
+      btn.setAttribute('aria-pressed',dvfActive[key]?'true':'false');
+    });
+  }
+  function resetDvf(){dvfActive={d:false,v:false,f:false};updateDvf()}
+  document.addEventListener('click',function(e){
+    var nav=e.target.closest('[data-go]');
+    if(nav){go(nav.getAttribute('data-go'));return}
+    if(e.target.closest('[data-back]')){go('home');return}
+    var next=e.target.closest('[data-next]');
+    if(next){go(next.getAttribute('data-next'));return}
+    var reset=e.target.closest('[data-reset]');
+    if(reset){var m=reset.getAttribute('data-reset'); if(m==='dvf'){resetDvf()}else{resetSequential(m)} return}
+    var step=e.target.closest('.step');
+    if(step && !step.disabled){
+      var panel=step.closest('[data-model]');
+      if(!panel){return}
+      var model=panel.getAttribute('data-model');
+      var key=step.getAttribute('data-step');
+      if(model==='dvf'){dvfActive[key]=!dvfActive[key];updateDvf()}else{setSequential(model,key)}
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    var current=document.body.getAttribute('data-view')||'home';
+    if(e.key==='Escape'){go('home');return}
+    if(current==='home'){return}
+    var list=sequences[current];
+    if(!list){return}
+    var svg=document.getElementById('svg-'+current);
+    var state=svg?svg.getAttribute('data-state'):'base';
+    var idx=list.indexOf(state);
+    if(e.key==='ArrowRight'){e.preventDefault();setSequential(current,list[Math.min(idx+1,list.length-1)]||list[0])}
+    if(e.key==='ArrowLeft'){e.preventDefault();if(idx<=0){resetSequential(current)}else{setSequential(current,list[idx-1])}}
+  });
+  var initial=location.hash?location.hash.replace('#',''):'home';
+  go(validView(initial));
+  resetDvf();
+  updateAdkarVisual(0);
+})();
+</script>
+</body>
+</html>
